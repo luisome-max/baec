@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAEC - Bateria de Atencion y Evaluacion Cognitiva</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+<link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+<div class="accessibility-bar" role="toolbar" aria-label="Opciones de accesibilidad">
+  <button id="btn-theme" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro">T</button>
+  <button id="btn-font-up" title="Aumentar texto" aria-label="Aumentar tamano de texto">A+</button>
+  <button id="btn-font-down" title="Reducir texto" aria-label="Reducir tamano de texto">A-</button>
+  <button id="btn-colorblind" title="Modo daltonismo" aria-label="Activar modo daltonismo">C</button>
+  <button id="btn-sound-toggle" title="Sonido" aria-label="Activar o desactivar sonido">S</button>
+</div>
+
+<section id="screen-home" class="screen active">
+  <div class="home-container glass-panel">
+    <div class="logo-section">
+      <div class="baec-logo"><div class="logo-brain" aria-hidden="true">&#129504;</div><h1 class="logo-text">BAEC</h1></div>
+      <p class="subtitle-main">Plataforma Interactiva de Evaluacion Neuropsicologica:<br><strong>Atencion Selectiva (BAEC)</strong></p>
+      <div class="institution-info">
+        <span class="badge-inst">Programa de Psicologia</span>
+        <span class="badge-inst">Asignatura de Neuropsicologia</span>
+        <span class="badge-inst">Fundacion Universitaria de Popayan</span>
+      </div>
+    </div>
+    <div class="home-actions">
+      <button class="btn-primary btn-glow" id="btn-start">Iniciar Mision Neurocognitiva</button>
+      <button class="btn-secondary" id="btn-admin-access">Panel Administrativo</button>
+      <button class="btn-tertiary" id="btn-exposition">Modo Exposicion</button>
+    </div>
+    <div class="credits-section">
+      <h3>Creditos</h3>
+      <p><strong>Creado por:</strong> Luis Alejandro Anacona Ome</p>
+      <p><strong>Formulado por:</strong></p>
+      <ul class="credits-list">
+        <li>Britney Zharick Gaviria Acosta</li>
+        <li>Eliana Yaritza Bambague Llanten</li>
+        <li>Luis Alejandro Anacona Ome</li>
+        <li>Sofia Catalina Martinez Figueroa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="screen-register" class="screen">
+  <div class="register-container glass-panel">
+    <h2>Registro de Participante</h2>
+    <p class="register-desc">Ingresaras al centro virtual de entrenamiento neurocognitivo BAEC. Tu mision: superar desafios de atencion selectiva para descubrir tu perfil cognitivo, desbloquear logros y avanzar de nivel.</p>
+    <form id="form-register">
+      <div class="form-group">
+        <label for="input-name">Nombre completo *</label>
+        <input type="text" id="input-name" required minlength="2" maxlength="100" placeholder="Tu nombre completo" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="input-age">Edad (opcional)</label>
+        <input type="number" id="input-age" min="5" max="120" placeholder="Tu edad">
+      </div>
+      <button type="submit" class="btn-primary btn-glow">Registrarme</button>
+    </form>
+    <button class="btn-back" id="btn-back-home">&larr; Volver</button>
+  </div>
+</section>
+
+<section id="screen-mascot" class="screen">
+  <div class="mascot-container glass-panel">
+    <h2>Elige tu Companero Neurocognitivo</h2>
+    <p>Tu mascota te guiara, motivara y acompanara durante toda la mision.</p>
+    <div class="mascot-grid" id="mascot-grid"></div>
+    <button class="btn-primary btn-glow" id="btn-confirm-mascot" disabled>Confirmar Companero</button>
+  </div>
+</section>
+
+<section id="screen-hub" class="screen">
+  <div class="hub-layout">
+    <header class="hub-header glass-panel">
+      <div class="user-info">
+        <div class="user-avatar" id="hub-avatar" aria-hidden="true"></div>
+        <div class="user-details">
+          <span class="user-name" id="hub-name"></span>
+          <span class="user-level" id="hub-level"></span>
+        </div>
+      </div>
+      <div class="user-stats">
+        <div class="stat-item"><span aria-hidden="true">&#9889;</span><span id="hub-xp">0</span> XP</div>
+        <div class="stat-item"><span aria-hidden="true">&#129689;</span><span id="hub-coins">0</span></div>
+      </div>
+      <nav class="hub-nav" aria-label="Secciones">
+        <button class="btn-icon" id="btn-profile" title="Mi Perfil" aria-label="Mi perfil">P</button>
+        <button class="btn-icon" id="btn-achievements" title="Logros" aria-label="Logros">L</button>
+        <button class="btn-icon" id="btn-ranking" title="Ranking" aria-label="Ranking">R</button>
+        <button class="btn-icon" id="btn-certificate" title="Certificado" aria-label="Certificado">D</button>
+        <button class="btn-icon" id="btn-logout" title="Salir" aria-label="Cerrar sesion">X</button>
+      </nav>
+    </header>
+    <div class="mascot-companion glass-panel">
+      <div class="mascot-avatar-large" id="companion-avatar" aria-hidden="true"></div>
+      <div class="mascot-speech" id="companion-speech" role="status"></div>
+    </div>
+    <div class="games-grid" id="games-grid"></div>
+    <div class="xp-progress glass-panel">
+      <div class="xp-bar-container"><div class="xp-bar" id="xp-bar"></div></div>
+      <span class="xp-label" id="xp-label"></span>
+    </div>
+  </div>
+</section>
+
+<section id="screen-tutorial" class="screen">
+  <div class="tutorial-container glass-panel">
+    <div class="tutorial-mascot" id="tutorial-mascot" aria-hidden="true"></div>
+    <h2 id="tutorial-title"></h2>
+    <div class="tutorial-content" id="tutorial-content"></div>
+    <div class="tutorial-steps" id="tutorial-steps"></div>
+    <button class="btn-primary btn-glow" id="btn-start-game">Comenzar Desafio</button>
+    <button class="btn-back" id="btn-back-hub">&larr; Volver al centro</button>
+  </div>
+</section>
+
+<section id="screen-game" class="screen">
+  <div class="game-layout">
+    <header class="game-header glass-panel">
+      <button class="btn-back-game" id="btn-exit-game">&larr; Salir</button>
+      <h3 id="game-title"></h3>
+      <div class="game-stats-bar">
+        <span id="game-level-display">Nivel 1</span>
+        <span id="game-timer">00:00</span>
+        <span id="game-score-display">Puntos: 0</span>
+      </div>
+    </header>
+    <div class="game-area glass-panel" id="game-area"></div>
+    <div class="game-feedback" id="game-feedback" role="status" aria-live="polite"></div>
+    <div class="game-mascot-mini" id="game-mascot-mini" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="screen-results" class="screen">
+  <div class="results-container glass-panel">
+    <h2>Resultados del Desafio</h2>
+    <div class="results-summary" id="results-summary"></div>
+    <div class="results-charts" id="results-charts"></div>
+    <div class="results-rewards" id="results-rewards"></div>
+    <div class="results-actions">
+      <button class="btn-primary" id="btn-play-again">Jugar de nuevo</button>
+      <button class="btn-secondary" id="btn-back-hub-results">Volver al centro</button>
+    </div>
+  </div>
+</section>
+
+<section id="screen-profile" class="screen">
+  <div class="profile-container glass-panel">
+    <h2>Mi Perfil Neuropsicologico</h2>
+    <div class="profile-content" id="profile-content"></div>
+    <button class="btn-back" id="btn-back-hub-profile">&larr; Volver</button>
+  </div>
+</section>
+
+<section id="screen-achievements" class="screen">
+  <div class="achievements-container glass-panel">
+    <h2>Logros, Insignias y Trofeos</h2>
+    <div class="achievements-grid" id="achievements-grid"></div>
+    <button class="btn-back" id="btn-back-hub-achievements">&larr; Volver</button>
+  </div>
+</section>
+
+<section id="screen-ranking" class="screen">
+  <div class="ranking-container glass-panel">
+    <h2>Ranking Global</h2>
+    <div class="ranking-list" id="ranking-list"></div>
+    <button class="btn-back" id="btn-back-hub-ranking">&larr; Volver</button>
+  </div>
+</section>
+
+<section id="screen-certificate" class="screen">
+  <div class="certificate-container glass-panel">
+    <h2>Certificado de Participacion</h2>
+    <div class="certificate-preview" id="certificate-preview"></div>
+    <button class="btn-primary" id="btn-download-cert">Descargar Certificado</button>
+    <button class="btn-back" id="btn-back-hub-cert">&larr; Volver</button>
+  </div>
+</section>
+
+<section id="screen-admin-login" class="screen">
+  <div class="admin-login-container glass-panel">
+    <h2>Panel Administrativo</h2>
+    <form id="form-admin-login">
+      <div class="form-group">
+        <label for="admin-user">Usuario</label>
+        <input type="text" id="admin-user" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label for="admin-pass">Contrasena</label>
+        <input type="password" id="admin-pass" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn-primary">Acceder</button>
+    </form>
+    <button class="btn-back" id="btn-back-home-admin">&larr; Volver</button>
+  </div>
+</section>
+
+<section id="screen-dashboard" class="screen">
+  <div class="dashboard-layout">
+    <header class="dashboard-header glass-panel">
+      <h2>Dashboard Administrativo BAEC</h2>
+      <div class="dashboard-actions">
+        <button class="btn-sm" id="btn-export-pdf">Exportar PDF</button>
+        <button class="btn-sm" id="btn-export-excel">Exportar Excel</button>
+        <button class="btn-sm" id="btn-change-pass">Contrasena</button>
+        <button class="btn-sm" id="btn-admin-logout">Salir</button>
+      </div>
+    </header>
+    <div class="dashboard-stats glass-panel" id="dashboard-stats"></div>
+    <div class="dashboard-controls glass-panel">
+      <input type="text" id="admin-search" placeholder="Buscar participante por nombre..." aria-label="Buscar participante">
+      <select id="admin-sort" aria-label="Ordenar por">
+        <option value="created_at">Mas reciente</option>
+        <option value="xp">Mayor XP</option>
+        <option value="name">Nombre</option>
+        <option value="level">Nivel</option>
+      </select>
+    </div>
+    <div class="dashboard-table-container glass-panel">
+      <table class="dashboard-table">
+        <thead><tr><th>Nombre</th><th>Nivel</th><th>XP</th><th>Desafios</th><th>Puntaje</th><th>Acciones</th></tr></thead>
+        <tbody id="dashboard-tbody"></tbody>
+      </table>
+    </div>
+    <div class="dashboard-charts glass-panel" id="dashboard-charts"></div>
+  </div>
+</section>
+
+<section id="screen-exposition" class="screen">
+  <div class="exposition-container">
+    <div class="expo-slide glass-panel" id="expo-slide"></div>
+    <div class="expo-controls">
+      <button class="btn-sm" id="expo-prev">&larr; Anterior</button>
+      <span id="expo-counter">1 / 8</span>
+      <button class="btn-sm" id="expo-next">Siguiente &rarr;</button>
+      <button class="btn-sm" id="expo-exit">Salir</button>
+    </div>
+  </div>
+</section>
+
+<div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-content glass-panel" id="modal-content"></div>
+</div>
+<div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+<script src="/js/audio.js"></script>
+<script src="/js/particles.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/mascots.js"></script>
+<script src="/js/gamification.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/games.js"></script>
+<script src="/js/certificate.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
