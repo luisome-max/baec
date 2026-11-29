@@ -63,7 +63,7 @@ const Charts = (() => {
   function resultCharts(container, result) {
     container.textContent = '';
     barChart(container, [
-      { label: 'Precision', value: result.accuracy, color: 'linear-gradient(to top,#4caf50,#81c784)' },
+      { label: 'Precisión', value: result.accuracy, color: 'linear-gradient(to top,#4caf50,#81c784)' },
       { label: 'Puntaje', value: result.score, color: 'linear-gradient(to top,#00bcd4,#4dd0e1)' },
       { label: 'Nivel x20', value: result.levelReached * 20, color: 'linear-gradient(to top,#ffd700,#ffeb3b)' }
     ], 'Rendimiento del desafio');

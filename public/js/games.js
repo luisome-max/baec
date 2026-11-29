@@ -1,11 +1,11 @@
 const Games = (() => {
   const CATALOG = [
-    { id: 'visual_search', name: 'Busqueda Visual Selectiva', icon: '\u{1F50D}', desc: 'Encuentra el objetivo entre distractores visuales.', category: 'Atencion selectiva visual' },
-    { id: 'cancellation', name: 'Cancelacion de Estimulos', icon: '\u{270F}', desc: 'Marca todos los estimulos objetivo de la cuadricula.', category: 'Atencion sostenida' },
+    { id: 'visual_search', name: 'Búsqueda Visual Selectiva', icon: '\u{1F50D}', desc: 'Encuentra el objetivo entre distractores visuales.', category: 'Atencion selectiva visual' },
+    { id: 'cancellation', name: 'Cancelación de Estímulos', icon: '\u{270F}', desc: 'Marca todos los estimulos objetivo de la cuadricula.', category: 'Atencion sostenida' },
     { id: 'stroop', name: 'Stroop Interactivo', icon: '\u{1F3A8}', desc: 'Identifica el COLOR de la tinta, no la palabra.', category: 'Control inhibitorio' },
     { id: 'tracking', name: 'Rastreo de Objetivos en Movimiento', icon: '\u{1F3AF}', desc: 'Sigue los objetivos en movimiento y seleccionalos.', category: 'Atencion dividida' },
-    { id: 'change_detection', name: 'Deteccion de Cambios', icon: '\u{1F504}', desc: 'Memoriza la escena y detecta que cambio.', category: 'Memoria visual y atencion' },
-    { id: 'time_pressure', name: 'Atencion Bajo Presion Temporal', icon: '\u{23F1}', desc: 'Responde o inhibe antes de que el tiempo se agote.', category: 'Velocidad de procesamiento' }
+    { id: 'change_detection', name: 'Detección de Cambios', icon: '\u{1F504}', desc: 'Memoriza la escena y detecta que cambio.', category: 'Memoria visual y atencion' },
+    { id: 'time_pressure', name: 'Atención Bajo Presión Temporal', icon: '\u{23F1}', desc: 'Responde o inhibe antes de que el tiempo se agote.', category: 'Velocidad de procesamiento' }
   ];
 
   const TUTORIALS = {
@@ -180,8 +180,8 @@ const Games = (() => {
     summary.textContent = '';
     [
       { value: String(result.score), label: 'Puntaje' },
-      { value: result.accuracy + '%', label: 'Precision' },
-      { value: result.avgReactionTime + ' ms', label: 'T. reaccion' },
+      { value: result.accuracy + '%', label: 'Precisión' },
+      { value: result.avgReactionTime + ' ms', label: 'T. reacción' },
       { value: String(result.levelReached), label: 'Nivel alcanzado' },
       { value: String(result.errors), label: 'Errores' },
       { value: String(result.omissions), label: 'Omisiones' },

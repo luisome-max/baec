@@ -12,13 +12,13 @@ const Certificate = (() => {
   function render(data) {
     const preview = document.getElementById('certificate-preview');
     preview.textContent = '';
-    preview.appendChild(Core.element('div', 'cert-header', 'BAEC - Certificado de Participacion'));
+    preview.appendChild(Core.element('div', 'cert-header', 'BAEC - Certificado de Participación'));
     preview.appendChild(Core.element('div', 'cert-subtitle',
       'Proyecto academico estudiantil independiente'));
     preview.appendChild(Core.element('div', 'cert-body', 'Se certifica que'));
     preview.appendChild(Core.element('div', 'cert-name', data.participant.name));
     preview.appendChild(Core.element('div', 'cert-body',
-      'ha completado la bateria de evaluacion de atencion selectiva BAEC, alcanzando el nivel "'
+      'ha completado la bateria de evaluación de atención selectiva BAEC, alcanzando el nivel "'
       + data.participant.level_name + '" con un puntaje general de ' + data.profile.overallScore + '/100.'));
 
     if (data.profile.strengths.length) {
@@ -26,16 +26,16 @@ const Certificate = (() => {
         'Fortalezas identificadas: ' + data.profile.strengths.join(', ') + '.'));
     }
     preview.appendChild(Core.element('div', 'cert-body',
-      'Desafios completados: ' + data.results.length
+      'Desafíos completados: ' + data.results.length
       + ' | Insignias obtenidas: ' + data.achievements.length
       + ' | XP: ' + data.participant.xp
       + ' | Monedas BAEC: ' + data.participant.coins));
 
     const date = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
     preview.appendChild(Core.element('div', 'cert-footer',
-      'Fecha de expedicion: ' + date + ' | Asignatura de Neuropsicologia - Programa de Psicologia'));
+      'Fecha de expedicion: ' + date + ' | Asignatura de Neuropsicología - Programa de Psicología'));
     preview.appendChild(Core.element('div', 'cert-footer',
-      'Documento de caracter academico y educativo. No constituye un diagnostico clinico.'));
+      'Documento de caracter academico y educativo. No constituye un diagnóstico clínico.'));
   }
 
   function download() {

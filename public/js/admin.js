@@ -38,9 +38,9 @@ const Admin = (() => {
       container.textContent = '';
       [
         { value: stats.totalParticipants, label: 'Participantes' },
-        { value: stats.totalGames, label: 'Desafios completados' },
+        { value: stats.totalGames, label: 'Desafíos completados' },
         { value: stats.avgScore, label: 'Puntaje promedio' },
-        { value: stats.avgAccuracy + '%', label: 'Precision promedio' }
+        { value: stats.avgAccuracy + '%', label: 'Precisión promedio' }
       ].forEach(item => {
         const box = Core.element('div', 'dash-stat');
         box.appendChild(Core.element('span', 'dash-stat-value', String(item.value)));
@@ -105,7 +105,7 @@ const Admin = (() => {
         'Nivel: ' + data.participant.level_name + ' | XP: ' + data.participant.xp
         + ' | Monedas: ' + data.participant.coins + ' | Edad: ' + (data.participant.age || 'N/A')));
       box.appendChild(Core.element('p', null,
-        'Desafios: ' + data.results.length + ' | Puntaje general: ' + data.profile.overallScore + '/100'));
+        'Desafíos: ' + data.results.length + ' | Puntaje general: ' + data.profile.overallScore + '/100'));
       if (data.profile.strengths.length) {
         box.appendChild(Core.element('p', null, 'Fortalezas: ' + data.profile.strengths.join(', ')));
       }
@@ -169,7 +169,7 @@ const Admin = (() => {
       box.appendChild(group);
       return input;
     };
-    const current = makeField('Contrasena actual', 'cp-current');
+    const current = makeField('Contraseña actual', 'cp-current');
     const next = makeField('Nueva contrasena (minimo 8 caracteres)', 'cp-next');
 
     const save = Core.element('button', 'btn-primary', 'Guardar');
@@ -181,7 +181,7 @@ const Admin = (() => {
           body: JSON.stringify({ currentPassword: current.value, newPassword: next.value })
         });
         Core.hideModal();
-        Core.showToast('Contrasena actualizada', 'success');
+        Core.showToast('Contraseña actualizada', 'success');
       } catch (err) {
         Core.showToast(err.message, 'error');
       }

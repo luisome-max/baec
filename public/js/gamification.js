@@ -13,7 +13,7 @@ const Gamification = (() => {
     { key: 'speed_demon', name: 'Velocidad Mental', icon: '\u{26A1}', desc: 'Puntaje superior a 90' },
     { key: 'level_3', name: 'Nivel Intermedio', icon: '\u{1F4C8}', desc: 'Alcanza el nivel 3 en un desafio' },
     { key: 'level_5', name: 'Nivel Maximo', icon: '\u{1F3D4}', desc: 'Alcanza el nivel 5 en un desafio' },
-    { key: 'high_accuracy', name: 'Precision Quirurgica', icon: '\u{1F3AF}', desc: 'Precision mayor al 95%' },
+    { key: 'high_accuracy', name: 'Precisión Quirurgica', icon: '\u{1F3AF}', desc: 'Precisión mayor al 95%' },
     { key: 'all_games', name: 'Explorador Completo', icon: '\u{1F31F}', desc: 'Juega los seis desafios' },
     { key: 'dedicated', name: 'Dedicacion Total', icon: '\u{1F525}', desc: 'Completa 10 sesiones' },
     { key: 'master_hidden', name: 'Maestro Oculto', icon: '\u{1F977}', desc: 'Logro oculto: 30 sesiones' }

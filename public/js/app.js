@@ -3,14 +3,14 @@ const App = (() => {
   let expoIndex = 0;
 
   const SLIDES = [
-    { icon: '\u{1F9E0}', title: 'BAEC - Bateria de Atencion y Evaluacion Cognitiva', text: 'Proyecto estudiantil independiente de evaluacion y entrenamiento de la atencion selectiva, elaborado en el marco de la asignatura de Neuropsicologia del Programa de Psicologia.' },
-    { icon: '\u{1F3AF}', title: 'Que es la atencion selectiva?', text: 'Es la capacidad de focalizar recursos atencionales en estimulos relevantes mientras se inhiben los distractores. Resulta esencial para el aprendizaje, la lectura y la vida cotidiana.' },
-    { icon: '\u{1F3AE}', title: 'Seis desafios neurocognitivos', text: 'Busqueda Visual Selectiva, Cancelacion de Estimulos, Stroop Interactivo, Rastreo de Objetivos en Movimiento, Deteccion de Cambios y Atencion Bajo Presion Temporal.' },
-    { icon: '\u{1F4CA}', title: 'Metricas registradas', text: 'Precision, tiempo de reaccion, errores, omisiones, nivel alcanzado, tiempo invertido y rendimiento general. Cada metrica se fundamenta en la neuropsicologia cognitiva.' },
+    { icon: '\u{1F9E0}', title: 'BAEC - Batería de Atención y Evaluación Cognitiva', text: 'Proyecto estudiantil independiente de evaluación y entrenamiento de la atención selectiva, elaborado en el marco de la asignatura de Neuropsicologia del Programa de Psicología.' },
+    { icon: '\u{1F3AF}', title: 'Que es la atención selectiva?', text: 'Es la capacidad de focalizar recursos atencionales en estimulos relevantes mientras se inhiben los distractores. Resulta esencial para el aprendizaje, la lectura y la vida cotidiana.' },
+    { icon: '\u{1F3AE}', title: 'Seis desafios neurocognitivos', text: 'Búsqueda Visual Selectiva, Cancelación de Estímulos, Stroop Interactivo, Rastreo de Objetivos en Movimiento, Detección de Cambios y Atención Bajo Presión Temporal.' },
+    { icon: '\u{1F4CA}', title: 'Metricas registradas', text: 'Precisión, tiempo de reaccion, errores, omisiones, nivel alcanzado, tiempo invertido y rendimiento general. Cada metrica se fundamenta en la neuropsicología cognitiva.' },
     { icon: '\u{1F3C6}', title: 'Gamificacion educativa', text: 'XP, monedas BAEC, logros, insignias, trofeos y logros ocultos, con cinco niveles de progreso que sostienen la practica distribuida y la motivacion.' },
     { icon: '\u{1F98A}', title: 'Mascotas neurocognitivas', text: 'Seis companeros virtuales con personalidad propia ofrecen tutoriales, reacciones y mensajes motivacionales durante toda la experiencia.' },
     { icon: '\u{1F4DC}', title: 'Perfil y certificacion', text: 'Perfil automatico con puntaje general, nivel, ranking, fortalezas, aspectos por fortalecer y recomendaciones educativas, mas certificado descargable. Sin diagnosticos clinicos.' },
-    { icon: '\u{1F465}', title: 'Creditos', text: 'Trabajo creado por Britney Zharick Gaviria Acosta, Eliana Yaritza Bambague Llanten, Luis Alejandro Anacona Ome y Sofia Catalina Martinez Figueroa. Desarrollo de la plataforma: Luis Alejandro Anacona Ome. Proyecto academico independiente, sin aval institucional.' }
+    { icon: '\u{1F465}', title: 'Créditos', text: 'Trabajo creado por Britney Zharick Gaviria Acosta, Eliana Yaritza Bambagüe Llanten, Luis Alejandro Anacona Ome y Sofía Catalina Martínez Figueroa. Desarrollo de la plataforma: Luis Alejandro Anacona Ome. Proyecto academico independiente, sin aval institucional.' }
   ];
 
   function init() {
@@ -185,8 +185,8 @@ const App = (() => {
 
       const meta = Core.element('p', null,
         'Nivel: ' + data.participant.level_name
-        + ' | Posicion en ranking: ' + data.ranking.position + ' de ' + data.ranking.total
-        + ' | Desafios completados: ' + data.results.length);
+        + ' | Posición en ranking: ' + data.ranking.position + ' de ' + data.ranking.total
+        + ' | Desafíos completados: ' + data.results.length);
       meta.style.color = 'var(--text-secondary)';
       meta.style.marginBottom = '1.4rem';
       container.appendChild(meta);
@@ -209,7 +209,7 @@ const App = (() => {
       section('Recomendaciones educativas', data.profile.recommendations);
 
       const note = Core.element('p', null,
-        'Este perfil es educativo y orientativo. No constituye un diagnostico clinico neuropsicologico.');
+        'Este perfil es educativo y orientativo. No constituye un diagnóstico clínico neuropsicológico.');
       note.style.fontSize = '.8rem';
       note.style.color = 'var(--text-muted)';
       note.style.marginTop = '1.4rem';
