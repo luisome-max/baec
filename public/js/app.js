@@ -3,14 +3,14 @@ const App = (() => {
   let expoIndex = 0;
 
   const SLIDES = [
-    { icon: '\u{1F9E0}', title: 'BAEC - Bateria de Atencion y Evaluacion Cognitiva', text: 'Plataforma interactiva de evaluacion neuropsicologica centrada en la atencion selectiva. Programa de Psicologia, asignatura de Neuropsicologia, Fundacion Universitaria de Popayan.' },
+    { icon: '\u{1F9E0}', title: 'BAEC - Bateria de Atencion y Evaluacion Cognitiva', text: 'Proyecto estudiantil independiente de evaluacion y entrenamiento de la atencion selectiva, elaborado en el marco de la asignatura de Neuropsicologia del Programa de Psicologia.' },
     { icon: '\u{1F3AF}', title: 'Que es la atencion selectiva?', text: 'Es la capacidad de focalizar recursos atencionales en estimulos relevantes mientras se inhiben los distractores. Resulta esencial para el aprendizaje, la lectura y la vida cotidiana.' },
     { icon: '\u{1F3AE}', title: 'Seis desafios neurocognitivos', text: 'Busqueda Visual Selectiva, Cancelacion de Estimulos, Stroop Interactivo, Rastreo de Objetivos en Movimiento, Deteccion de Cambios y Atencion Bajo Presion Temporal.' },
     { icon: '\u{1F4CA}', title: 'Metricas registradas', text: 'Precision, tiempo de reaccion, errores, omisiones, nivel alcanzado, tiempo invertido y rendimiento general. Cada metrica se fundamenta en la neuropsicologia cognitiva.' },
     { icon: '\u{1F3C6}', title: 'Gamificacion educativa', text: 'XP, monedas BAEC, logros, insignias, trofeos y logros ocultos, con cinco niveles de progreso que sostienen la practica distribuida y la motivacion.' },
     { icon: '\u{1F98A}', title: 'Mascotas neurocognitivas', text: 'Seis companeros virtuales con personalidad propia ofrecen tutoriales, reacciones y mensajes motivacionales durante toda la experiencia.' },
     { icon: '\u{1F4DC}', title: 'Perfil y certificacion', text: 'Perfil automatico con puntaje general, nivel, ranking, fortalezas, aspectos por fortalecer y recomendaciones educativas, mas certificado descargable. Sin diagnosticos clinicos.' },
-    { icon: '\u{1F465}', title: 'Creditos', text: 'Creado por Luis Alejandro Anacona Ome. Formulado por Britney Zharick Gaviria Acosta, Eliana Yaritza Bambague Llanten, Luis Alejandro Anacona Ome y Sofia Catalina Martinez Figueroa.' }
+    { icon: '\u{1F465}', title: 'Creditos', text: 'Trabajo creado por Britney Zharick Gaviria Acosta, Eliana Yaritza Bambague Llanten, Luis Alejandro Anacona Ome y Sofia Catalina Martinez Figueroa. Desarrollo de la plataforma: Luis Alejandro Anacona Ome. Proyecto academico independiente, sin aval institucional.' }
   ];
 
   function init() {

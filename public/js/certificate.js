@@ -14,7 +14,7 @@ const Certificate = (() => {
     preview.textContent = '';
     preview.appendChild(Core.element('div', 'cert-header', 'BAEC - Certificado de Participacion'));
     preview.appendChild(Core.element('div', 'cert-subtitle',
-      'Bateria de Atencion y Evaluacion Cognitiva | Fundacion Universitaria de Popayan'));
+      'Proyecto academico estudiantil independiente'));
     preview.appendChild(Core.element('div', 'cert-body', 'Se certifica que'));
     preview.appendChild(Core.element('div', 'cert-name', data.participant.name));
     preview.appendChild(Core.element('div', 'cert-body',
@@ -33,7 +33,7 @@ const Certificate = (() => {
 
     const date = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
     preview.appendChild(Core.element('div', 'cert-footer',
-      'Fecha de expedicion: ' + date + ' | Programa de Psicologia - Asignatura de Neuropsicologia'));
+      'Fecha de expedicion: ' + date + ' | Asignatura de Neuropsicologia - Programa de Psicologia'));
     preview.appendChild(Core.element('div', 'cert-footer',
       'Documento de caracter academico y educativo. No constituye un diagnostico clinico.'));
   }
